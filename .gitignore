@@ -1,0 +1,31 @@
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# Backend
+backend/**/bin/
+backend/**/obj/
+backend/**/appsettings.Local.json
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+
+# Generated local preview artifacts
+node_modules/
+.next/
+.vinext/
+.wrangler/
+build/
+dist/
+
+# AI / tools
+.openai/
+.agents/
+.gemini/

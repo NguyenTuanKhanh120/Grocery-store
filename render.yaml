@@ -1,0 +1,41 @@
+services:
+  # ── Backend: ASP.NET Core API ──
+  - type: web
+    name: grocery-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: MongoDb__ConnectionString
+        sync: false  # set manually in Render dashboard
+      - key: MongoDb__DatabaseName
+        value: GroceryStoreDb
+      - key: Jwt__Key
+        generateValue: true  # Render auto-generates a random secret
+      - key: Jwt__Issuer
+        value: GroceryStore.Api
+      - key: Jwt__Audience
+        value: GroceryStore.Frontend
+      - key: CORS_ORIGINS
+        value: https://grocery-store-CHANGE_ME.onrender.com
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+
+  # ── Frontend: Vite static build ──
+  - type: web
+    name: grocery-store
+    runtime: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    plan: free
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://grocery-api-CHANGE_ME.onrender.com/api

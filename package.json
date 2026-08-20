@@ -1,0 +1,10 @@
+{
+  "name": "grovia-grocery-store",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm.cmd --prefix frontend run dev",
+    "build": "npm.cmd --prefix frontend run build",
+    "install:frontend": "npm.cmd --prefix frontend install"
+  }
+}
